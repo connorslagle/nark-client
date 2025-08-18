@@ -32,10 +32,12 @@ const queryClient = new QueryClient({
 
 const defaultConfig: AppConfig = {
   theme: "light",
-  relayUrl: "wss://relay.primal.net",
+  relayUrl: "ws://localhost:3334", // Default to NARK Archival Relay
 };
 
 const presetRelays = [
+  { url: 'ws://localhost:3334', name: 'NARK Archival (Local)' },
+  { url: 'wss://nark.relay.org', name: 'NARK Academic (Production)' }, // Future production relay
   { url: 'wss://ditto.pub/relay', name: 'Ditto' },
   { url: 'wss://relay.nostr.band', name: 'Nostr.Band' },
   { url: 'wss://relay.damus.io', name: 'Damus' },
