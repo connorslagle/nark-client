@@ -3,12 +3,13 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Badge } from '@/components/ui/badge';
-import { BookOpen, FileText, Plus, Archive, Settings, MessageSquare } from 'lucide-react';
+import { BookOpen, FileText, Plus, Archive, Settings, MessageSquare, Rss } from 'lucide-react';
 import { LoginArea } from '@/components/auth/LoginArea';
 import { RelaySelector } from '@/components/RelaySelector';
 import { Link } from 'react-router-dom';
 import { AcademicPaperForm } from './AcademicPaperForm';
 import { ResearchNoteForm } from './ResearchNoteForm';
+import { ResearchFeed } from './ResearchFeed';
 
 export function AcademicDashboard() {
   const [activeForm, setActiveForm] = useState<string | null>(null);
@@ -46,13 +47,40 @@ export function AcademicDashboard() {
 
       <div className="container mx-auto px-4 py-6">
         <Tabs defaultValue="feed" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-3">
+          <TabsList className="grid w-full grid-cols-4">
+            <TabsTrigger value="feed">Research Feed</TabsTrigger>
             <TabsTrigger value="papers">Academic Papers</TabsTrigger>
             <TabsTrigger value="notes">Research Notes</TabsTrigger>
             <TabsTrigger value="features">Features</TabsTrigger>
           </TabsList>
 
-
+          <TabsContent value="feed" className="space-y-6">
+            <div className="flex justify-between items-center">
+              <div className="flex items-center space-x-2">
+                <Rss className="h-5 w-5" />
+                <h2 className="text-2xl font-bold">Research Feed</h2>
+              </div>
+              <div className="flex items-center space-x-2">
+                <Button
+                  onClick={() => setActiveForm('paper')}
+                  variant="outline"
+                  size="sm"
+                >
+                  <Plus className="h-4 w-4 mr-2" />
+                  <span>Publish Paper</span>
+                </Button>
+                <Button
+                  onClick={() => setActiveForm('note')}
+                  variant="outline"
+                  size="sm"
+                >
+                  <Plus className="h-4 w-4 mr-2" />
+                  <span>Add Note</span>
+                </Button>
+              </div>
+            </div>
+            <ResearchFeed limit={10} />
+          </TabsContent>
 
           <TabsContent value="papers" className="space-y-6">
             <div className="flex justify-between items-center">
